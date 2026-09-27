@@ -2,7 +2,7 @@
 
 > **Status: draft, needs review.** This is a first-pass proposal based on CLAUDE.md's primitives table and CloudKit constraints — not yet confirmed. See "Open questions" below.
 
-Something the user **does**. Created by the user, tracked via completion (not streaks or attendance — see [Habit](habit) and [Anchor](anchor) for those).
+Something the user **does**. Created by the user, tracked via completion (not streaks or attendance — see [Habit](schema-habit) and [Anchor](schema-anchor) for those).
 
 ## Fields
 

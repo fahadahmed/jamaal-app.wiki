@@ -1,10 +1,10 @@
 # Anchor
 
-> **Status: draft, needs review.** This is a first-pass proposal based on CLAUDE.md's primitives table and CloudKit constraints — not yet confirmed. See "Open questions" below, especially the Habit/Anchor boundary question carried over from [habit.md](habit).
+> **Status: draft, needs review.** This is a first-pass proposal based on CLAUDE.md's primitives table and CloudKit constraints — not yet confirmed. See "Open questions" below, especially the Habit/Anchor boundary question carried over from [habit.md](schema-habit).
 
 Something the user's life **moves around**. **Generated** (not user-created directly), tracked via attendance rather than streaks. Timing and the consequence of a miss are external to the user — examples from CLAUDE.md: prayer windows, school runs, bin night, watering plants.
 
-Full rationale for Anchor as a third primitive (vs. folding into Habit) is meant to live in [ADR 0001](../architecture/decisions/0001-anchor-object-type) — that file is currently an empty stub and needs to be filled in; this schema draft is written from the primitives table alone.
+Full rationale for Anchor as a third primitive (vs. folding into Habit) is meant to live in [ADR 0001](architecture-decisions-0001-anchor-object-type) — that file is currently an empty stub and needs to be filled in; this schema draft is written from the primitives table alone.
 
 ## Fields
 
@@ -15,7 +15,7 @@ Full rationale for Anchor as a third primitive (vs. folding into Habit) is meant
 | `sourceKey`       | `String`   | `"custom"` | What generated this instance — e.g. `"prayerWindow"`, `"schoolRun"`, `"binNight"`, `"plantWatering"`, or `"custom"`. |
 | `windowStart`     | `Date`     | `.now`     | Start of the external window this instance is anchored to.                                   |
 | `windowEnd`       | `Date`     | `.now`     | End of the window; after this, a miss is final for this instance.                            |
-| `attendanceStatus`| `String`   | `"pending"`| One of `pending` / `attended` / `missed`. `String` rather than enum, matching the Task category approach — see open question in [task.md](task).|
+| `attendanceStatus`| `String`   | `"pending"`| One of `pending` / `attended` / `missed`. `String` rather than enum, matching the Task category approach — see open question in [task.md](schema-task).|
 | `generatedAt`     | `Date`     | `.now`     |                                                                                                |
 
 ## Relationships
