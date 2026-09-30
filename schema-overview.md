@@ -144,6 +144,9 @@ windowStart: Date = .now
 windowEnd: Date = .now
 effortMinutes: Int? = nil
 attendanceStatus: String = "pending"
+resolvedAt: Date? = nil
+remindBeforeStartMinutes: Int? = nil
+remindBeforeEndMinutes: Int? = nil
 generatedAt: Date = .now
 ```
 
@@ -183,8 +186,6 @@ planningCompletedAt: Date? = nil
 id: UUID = UUID()
 forDate: Date = .now
 currentStep: String = "review"
-mood: Int? = nil
-moodNote: String? = nil
 isComplete: Bool = false
 skippedAt: Date? = nil
 createdAt: Date = .now
@@ -257,7 +258,7 @@ CloudKit can't enforce uniqueness, and two devices can each create the same thin
 | `Task.importance` | `low` (default) / `medium` / `high` |
 | `Task.repeatKind` | `none` / `daily` / `weekly` / `monthly` |
 | `DeferralRecord.reason` | `tooMuch` / `notReady` / `noLonger` / `reschedule` / `unspecified` |
-| `WorkSession.outcome` | `running` / `finished` / `deferred` / `dropped` / `abandoned` / `autoClosed` |
+| `WorkSession.outcome` | `running` / `finished` / `deferred` / `dropped` / `abandoned` / `autoClosed` / `manual` |
 | `TaskCategory.presetKey` | `personal` / `family` / `work` (seeded); `colorKey` values are not yet defined — they wait on the category colour decision |
 | `Habit.kind` | `binary` / `counted` / `timed` / `avoid` |
 | `Habit.frequency` | `daily` / `weekdays` / `custom` |
@@ -293,6 +294,7 @@ Safe to add without breaking anything, so they are *not* blockers: `Task.sortOrd
 - [x] Every model that two devices can create twice has a dedup key
 - [x] Dates classified as floating or instant
 - [x] Learning decision made (suggest only), so `UserSettings.weekdayLevels` is in the schema
+- [x] Journey 4 (Anchors) added `Anchor.resolvedAt`, `remindBeforeStartMinutes` and `remindBeforeEndMinutes`
 - [x] Journey 1 (first launch) added `UserSettings.planningMinute`, `morningMinute` and `onboardingCompletedAt`
 - [ ] `TaskCategory.colorKey` values (waits on the category colour decision — they are strings, so can follow)
 - [ ] Habit preset definitions (`presetKey` is a string, so can follow)

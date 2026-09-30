@@ -10,12 +10,13 @@ Top to bottom:
 
 1. **Capacity slider** — today's `low` / `medium` / `high`.
 2. **Companion card** (when there is one) — at most one guidance card per day, inline-dismissible.
-3. **Anchors** — today's Anchors (those whose `occurrenceDate` is today: generated from rules, plus any one-offs), sorted by `windowStart`. Each shows its window state (upcoming / open / closing soon / closed) as a window bar, plus its `attendanceStatus`. Tapping marks `attended` — **only while the window is open**; while upcoming the control is disabled and says when it opens. "Not today" marks `skipped` and "Someone else did it" marks `delegated`, both any time before the window closes and neither a miss. `missed` is set automatically once the window closes with the Anchor still pending. An `afterLast` Anchor (plants) has a multi-day window and shows on every day it is open, rather than only on the day it opened.
+3. **Anchors** — today's Anchors (those whose `occurrenceDate` is today: generated from rules, plus any one-offs), sorted by `windowStart`. Titles: a plain row shows the rule's title plus the slot label when it differs (*"School run · Drop-off"*); a grouped row is titled with the rule and lists members by slot label. Each shows its window state (upcoming / open / closing soon / closed) as a window bar, plus its outcome. Tapping marks `attended` — **only while the window is open**; while upcoming the control is disabled and says when it opens. "Not today" marks `skipped` and "Someone else did it" marks `delegated`, both any time before the window closes and neither a miss. `missed` is set automatically once the window closes with the Anchor still pending, and a missed Anchor offers *"Mark as done after all"* until the end of that day. An `afterLast` Anchor (plants) has a multi-day window and shows on every day it is open. **Anchors are always shown**, at every capacity level.
    - **Grouped row per rule.** A rule that yields more than one Anchor today (five prayers, drop-off and pick-up) shows as **one collapsed row** — the rule's title, a count of attended out of those still counting (skipped and delegated excluded, e.g. "Salah 3/5"), and the next pending window ("Asr · until 17:58"). Tapping expands it into the individual Anchors, each tappable as above. A rule with a single Anchor today, and every one-off, is a plain row. Grouping is display-only, like a habit group: no state of its own, and everything else (load, wellbeing, Night Planning review) reads the individual instances. Groups sort by their earliest window start; when everything in a group is decided, the row shows a quiet done state.
-4. **Habits** — today's due `HabitTimeWindow` occurrences (no streak counters — density lives on the habit detail). Groups appear as a pill with proportional ring, emoji, name and count ("4/5"); tapping opens the group. Counted habits use an increment/decrement stepper in place of a single check; **timed** habits show minutes so far ("12 of 20 min") with **Begin** (the same ambient chip as a task) or a way to add minutes by hand; **avoid** habits show a quiet **Log a slip** action and a **Held today** tap, with no fill until the day resolves. Paused habits are hidden.
+4. **Habits** — today's due `HabitTimeWindow` occurrences (no streak counters — density lives on the habit detail), ordered **groups first (as pills), then ungrouped habits by window start (all-day last), then title**; a weekly-target habit shows every day until its week's target is met. Groups appear as a pill with proportional ring, emoji, name and count ("4/5"); tapping opens the group. Counted habits use an increment/decrement stepper in place of a single check; **timed** habits show minutes so far ("12 of 20 min") with **Begin** (the same ambient chip as a task) or a way to add minutes by hand; **avoid** habits show a quiet **Log a slip** action and a **Held today** tap, with no fill until the day resolves. Paused habits are hidden.
 5. **Tasks** — due today or overdue, plus a collapsed backlog. Tapping toggles complete; the row opens the task detail sheet. Each row shows its category as a coloured label.
 6. **Also today** — collapsed section for anything the current capacity hides, with a count.
-7. **Add** — opens the add sheet, which starts on **Task** and has a small **Task | Anchor** switch at the top (the **One-off Anchor** side takes a title, date, window start/end and optional duration). There is no separate chooser screen, so capturing a task is one tap. Recurring Anchors are created and managed in the Habits tab's Anchors segment.
+7. **Plan tomorrow** — a toolbar action (after *Add*) that opens Night Planning; after the planning time, if tonight is neither planned nor skipped, a quiet row for it appears too, and the all-done state carries the action.
+8. **Add** — opens the add sheet, which starts on **Task** and has a small **Task | Anchor** switch at the top (the **One-off Anchor** side takes a title, date, window start/end and optional duration). There is no separate chooser screen, so capturing a task is one tap. Recurring Anchors are created and managed in the Habits tab's Anchors segment.
 
 Tasks are grouped by primitive, not by category. Within Tasks, order comes from the rules engine: hidden Eisenhower quadrant, then due date, which puts `low` tasks after `medium`/`high` — see [rules-engine.md](architecture-rules-engine), module 1. The quadrant is never displayed. When the list has five or more tasks and fewer than two are `medium`/`high`, the companion may suggest picking one or two that matter most.
 
@@ -46,10 +47,10 @@ Beginning a task starts a **focus session** ([task.md](schema-task#focus-session
 
 - **The chip** sits above the tab bar and is present on **every tab**, as global chrome. It shows the task title and a count-up timer (monospaced digits so the numerals don't jitter). It is filled only while a session is live, and it looks the same when overrun — no red, no alarm.
 - **Tapping the chip** opens the **focus screen**: the timer, the task's note beneath it with tappable checkboxes, and **Pause** and **Finish**.
-- **Finish** opens a sheet showing actual against estimate with one optional note line, then a quiet 5-second **undo** toast.
+- **Finish** opens a sheet showing actual against estimate with one optional note line and two buttons — **Done** (the task is complete) and **Stop for now** (time logged, task stays) — then, for Done, a quiet 5-second **undo** toast.
 - **Timed habits** use the same chip: **Begin** on a timed habit row starts a session against that habit's window; the chip reads the same, and finishing adds the minutes to today's entry.
-- **Beginning a second task** raises the settle sheet: Done, Defer to tomorrow, or Drop the running one first.
-- **Near a fixed Anchor** the chip simply says "Maghrib in 12 min". It never blocks.
+- **Beginning a second task** raises the settle sheet: Done, Stop for now, Defer to tomorrow, or Drop the running one first.
+- **Near an Anchor** the chip shows one line, never blocking: an open Anchor about to close (*"Asr closes in 10 min"*) takes priority over a fixed Anchor about to open (*"Maghrib in 12 min"*).
 - **After the day rolls over** (default midnight), a session that was still running was auto-closed at the boundary; tomorrow's list opens with one row offering to pick that task back up.
 - On wide layouts (iPad, Mac, Duo unfolded) the chip lives in the right-hand panel; see [app-flow.md](journeys-app-flow).
 - The Lock Screen Live Activity and Dynamic Island version is **v1.1**.
@@ -60,7 +61,7 @@ At most one card per day. The engine highlights a task with a "Start here" or "G
 
 ## Wellbeing
 
-A compact **sparkline** near the capacity slider shows the wellbeing score over recent days ("gathering data" until seven days exist). Tapping it opens the Wellbeing tab. It is fed by the engine's derived signals and the optional mood line on Night Planning's Review step, not by Today interactions directly.
+A compact **sparkline** near the capacity slider shows the wellbeing score over recent days ("gathering data" until seven days exist). Tapping it opens the Wellbeing tab. It is fed by the engine's derived signals not by Today interactions directly.
 
 ## Empty and edge states
 
@@ -74,5 +75,4 @@ A compact **sparkline** near the capacity slider shows the wellbeing score over 
 - **Backlog tasks (no `dueDate`)**: always visible in a collapsed "Backlog" section, or surfaced only in Night Planning's plan step?
 - **Manual ordering**: decided — none in v1 (engine order only); a hypothesis to validate in real use.
 - **Anchors that end after midnight** (Isha in summer): resolved — an Anchor belongs to the day its window *starts* (`occurrenceDate`). So a pending Isha can still be open when Night Planning runs late; it isn't shown as tomorrow's. With a user-set rollover, "belongs to the day it starts" uses the logical date.
-- **Anchors under capacity**: Anchors are always shown at every capacity level (external, can't be deferred); confirm they never fold into "also today".
 - **Where the category filter lives** (Today header vs. filter sheet) is a design-pass decision.

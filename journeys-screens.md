@@ -63,7 +63,7 @@ Each flow lists its trigger, the screens it passes through, its branches and its
 
 **F08 Habit lifecycle.** Habits tab → Add → `HB-03` (type picker first) → kind-specific form → optional `HB-04` (custom recurrence) and `HB-05` (group). Logging: check, stepper, **Begin** (timed), **Log a slip** / **Held today** (avoid). Pause → `HB-06`; edit or archive → `HB-07`. Detail `HB-02` shows the density grid and the plain-language read.
 
-**F09 Night Planning.** Trigger: evening notification, banner, or Today's entry. `NP-01 Review (optional mood) → NP-02 Carry forward → NP-03 Build tomorrow → NP-04 Check the load → NP-05 Close the day`. **Skip tonight** at any step (`NP-06`). If no plan was confirmed, the next morning shows `TD-07`, which opens a shortened `NP-03` for today. On wide layouts the five steps are one canvas (`NP-07`).
+**F09 Night Planning.** Trigger: evening notification, banner, or the **Plan tomorrow** action on Today. `NP-01 Review → NP-02 Carry forward → NP-03 Build tomorrow → NP-04 Check the load → NP-05 Close the day`. **Skip tonight** at any step (`NP-06`). If no plan was confirmed, the next morning shows `TD-07`, which opens the shortened flow for today (Build → Load → Close). A night that already has a session is resumed, not restarted. On wide layouts the five steps are one canvas (`NP-07`).
 
 **F10 Capacity and day settings.** Slider on `TD-01` (level for today) · `ST-02` (normal-day length, weekday defaults, working-day start and end, rollover under Advanced) · the quiet normal-day suggestion line (Settings, and at most once in `NP-04`).
 
@@ -85,13 +85,13 @@ Columns: **ID · screen · entry · content and states · design · phase**. "C/
 
 | ID | Screen | Entry | Content and states | Design | Phase |
 |---|---|---|---|---|---|
-| TD-01 | **Today** (C/R; Duo inner = list + panel) | Tab 1, launch | Capacity slider and meter; companion card slot; **Anchors** (plain rows, grouped rows "Salah 3/5", window bars, three actions); **Habits** (binary, counted stepper, timed "12 of 20 min", avoid, paused hidden); **Tasks** (category label, effort; importance not shown); **Also today** (collapsed, count); Add; chip host. States: default · guidance ("Start here" / "Good now") · first launch · all done · overloaded · past the day's end | **Drawn** v3·01, 02, 03, 04; **Spec** X-01 | v1 |
+| TD-01 | **Today** (C/R; Duo inner = list + panel) | Tab 1, launch | Capacity slider and meter; companion card slot; **Anchors** (plain rows, grouped rows "Salah 3/5", window bars, three actions); **Habits** (binary, counted stepper, timed "12 of 20 min", avoid, paused hidden); **Tasks** (category label, effort; importance not shown); **Also today** (collapsed, count); **Plan tomorrow** (toolbar action, and a quiet row after the planning time); Add; chip host. States: default · guidance ("Start here" / "Good now") · first launch · all done · overloaded · past the day's end | **Drawn** v3·01, 02, 03, 04; **Spec** X-01 | v1 |
 | TD-02 | Wellbeing strip | On TD-01 | Sparkline; "gathering data" until seven days | **Drawn** (in v3·01) | v1 |
 | TD-03 | Category filter | TD-01 header | Narrows the list to one category; never creates sections | **None** | v1 |
 | TD-04 | Add sheet entry: **Task \| Anchor** switch | TD-01 Add | The add sheet opens on Task; the switch at the top reaches the one-off Anchor form (`AN-08`). No separate chooser screen | **None** | v1 |
 | TD-05 | Banners | TD-01 top | Notifications off · trial status · read-only | **Drawn** v3·24 (notifications off); others **None** | v1 |
 | TD-06 | Carried-over row | TD-01 | One row to pick a session's task back up after auto-close | **Spec** X-02 | v1 |
-| TD-07 | Morning card "No plan for today" | TD-01 | Shown once; opens a shortened NP-03 | **None** | v1 |
+| TD-07 | Morning card "No plan for today" | TD-01 | Shown once; opens the shortened flow for today (Build → Load → Close) | **None** | v1 |
 
 ### Tasks (`TK`)
 
@@ -112,30 +112,30 @@ Columns: **ID · screen · entry · content and states · design · phase**. "C/
 | FS-02 | **Focus screen** | Chip | Timer numeral (monospaced digits), note checklist, Pause, Finish | **Spec** T-02 | v1 |
 | FS-03 | Overrun | FS-02 | Same as running; "75 of 60", no red, no alarm | **Spec** T-03 | v1 |
 | FS-04 | Paused | FS-02 | Explicit pause only | **Spec** T-04 | v1 |
-| FS-05 | **Finish sheet** | Finish | Actual vs estimate; optional note line | **Spec** T-05 | v1 |
+| FS-05 | **Finish sheet** | Finish | Actual vs estimate; optional note line; **Done** or **Stop for now** | **Spec** T-05 | v1 |
 | FS-06 | Done + undo toast | FS-05 | 5-second undo | **Spec** T-06 | v1 |
-| FS-07 | **Switch-task settle sheet** | Begin while running | Done · Defer to tomorrow · Drop the running task (habit: Log it) | **Spec** T-08 | v1 |
+| FS-07 | **Switch-task settle sheet** | Begin while running | Done · Stop for now · Defer to tomorrow · Drop the running task (habit: Log it · Stop for now) | **Spec** T-08 | v1 |
 | FS-08 | Lock Screen activity / Dynamic Island | System | Live Activity | **Spec** T-07 | **v1.1** |
 
 ### Habits (`HB`)
 
 | ID | Screen | Entry | Content and states | Design | Phase |
 |---|---|---|---|---|---|
-| HB-01 | **Habits overview** (C/R) | Tab 2, Habits segment | Groups (collapsed/expanded), habits, paused, empty | **Drawn** v3·13, 19 | v1 |
-| HB-02 | **Habit detail** | HB-01 | Density grid + plain-language read; **no streak numbers**; per kind: binary · counted · timed · avoid; paused; healthy / slipping | **Drawn** v3·14, 15 (streaks to remove) | v1 |
-| HB-03 | **Add / edit habit** | HB-01 | **Type picker** first (binary / counted / timed / avoid), then a kind form: counted target, timed minutes, avoid allowance; schedule; reminder; group | **Drawn** v3·16 (counted); **Spec** H-04, H-05 | v1 |
+| HB-01 | **Habits overview** (C/R) | Tab 2, Habits segment | Groups (collapsed/expanded), habits, paused, empty; a collapsed **Archived** section with Restore | **Drawn** v3·13, 19 | v1 |
+| HB-02 | **Habit detail** | HB-01 | Density grid (one per time of day) + plain-language read; **no streak numbers**; the last 14 days tappable to correct; per kind: binary · counted · timed · avoid; weekly-target (weeks, never *missed*); paused; healthy / slipping | **Drawn** v3·14, 15 (streaks to remove) | v1 |
+| HB-03 | **Add / edit habit** | HB-01 | **Type picker** first (binary / counted / timed / avoid; the kind is fixed after creation), then a kind form: counted target, timed minutes, avoid allowance; schedule; **Times of day** (up to four, each with optional start, end and reminder); group | **Drawn** v3·16 (counted); **Spec** H-04, H-05 | v1 |
 | HB-04 | Custom recurrence | HB-03 | Day picker, times a week | **Drawn** v3·17 | v1 |
 | HB-05 | Group create / assign | HB-03 / HB-01 | Visual bundle: name, emoji, members, collapsed preview | **Drawn** v3·18 | v1 |
 | HB-06 | **Pause with reason** | HB-02 | Travel · illness · cycle · other; open-ended allowed | **Spec** H-07 | v1 |
 | HB-07 | Edit / archive | HB-02 | History is never deleted | **Spec** H-09 | v1 |
 | HB-08 | Avoid logging | TD-01 / HB-02 | **Log a slip**, **Held today**, allowance — *needs a design pass* | **Spec** H-06 (title only) | v1 |
-| HB-09 | Add minutes by hand | TD-01 / HB-02 | Timed habits only | **None** | v1 |
+| HB-09 | Add minutes by hand | TD-01 / HB-02 | Timed habits only; stored as a `manual` session | **None** | v1 |
 
 ### Anchors (`AN`)
 
 | ID | Screen | Entry | Content and states | Design | Phase |
 |---|---|---|---|---|---|
-| AN-01 | **Anchor rules list** | Habits tab → Anchors segment | Rules with next instance; enabled/archived; "needs attention" | **None** (Flows I describes rituals) | v1 |
+| AN-01 | **Anchor rules list** | Habits tab → Anchors segment | Rules with next instance; enabled; "needs attention"; a collapsed **Archived** section with Restore | **None** (Flows I describes rituals) | v1 |
 | AN-02 | Rule detail | AN-01 | Schedule summary, exceptions, upcoming instances; edit · pause · archive | **None** | v1 |
 | AN-03 | **Add rule — type** | AN-01 | Prayer times · School run · Bin night · Plant watering · Custom | **None** | v1 |
 | AN-04 | **Prayer form** | AN-03 | Location, method, madhab, prayers, Isha end; advanced: adjustments, high-latitude rule | **None** | v1 |
@@ -151,7 +151,7 @@ Columns: **ID · screen · entry · content and states · design · phase**. "C/
 
 | ID | Screen | Entry | Content and states | Design | Phase |
 |---|---|---|---|---|---|
-| NP-01 | **Review today** | Evening entry | Plain counts, time spent vs estimate; optional mood (1–5 + note) | **Drawn** v3·05 (mood missing) | v1 |
+| NP-01 | **Review today** | Evening entry | Plain counts, time spent vs estimate | **Drawn** v3·05 (remove the mood line) | v1 |
 | NP-02 | **Carry forward** | NP-01 | Keep · Later · Drop per task; 3rd-deferral behaviour; skipped if nothing incomplete | **Drawn** v3·06 | v1 |
 | NP-03 | **Build tomorrow** | NP-02 | Opens on tomorrow's working day: fixed commitments and named free gaps (list on compact, proportional timeline on regular); task and habit list; importance and date; flag for tasks that won't fit a gap; Add one-off Anchor | **Drawn** v3·07 (gaps missing) | v1 |
 | NP-04 | **Check the load** | NP-03 | Level (weekday default pre-selected), suggested level, budget used, overflow past the day's end, one move | **Drawn** v3·08 | v1 |
@@ -173,9 +173,9 @@ Columns: **ID · screen · entry · content and states · design · phase**. "C/
 | ID | Screen | Entry | Content and states | Design | Phase |
 |---|---|---|---|---|---|
 | ST-01 | Settings home | Tab 4 | Sections below; trial status row | **Drawn** v3·23 (to rework) | v1 |
-| ST-02 | **Capacity & day** | ST-01 | Normal-day length (+ quiet suggestion), default level per weekday, working-day start/end, rollover (Advanced) | **Drawn** v3·23 (to rework) | v1 |
+| ST-02 | **Capacity & day** | ST-01 | Normal-day length (+ quiet suggestion), default level per weekday, working-day start/end, rollover (Advanced; changeable only after both old and new times have passed today), note when planning time precedes day end | **Drawn** v3·23 (to rework) | v1 |
 | ST-03 | **Notifications & times** | ST-01 | Evening planning time and morning list (synced); **Send reminders on this device** switch (local; on for iPhone, off for iPad and Mac); habit reminders; warning card if denied | **Drawn** v3·23, 24 | v1 |
-| ST-04 | **Categories** | ST-01 | List, rename, add, archive, colour from a fixed set | **None** | v1 |
+| ST-04 | **Categories** | ST-01 | List, rename, add, archive (with a collapsed **Archived** section and Restore), colour from a fixed set | **None** | v1 |
 | ST-05 | **Subscription** | ST-01 | Days left or status, manage, restore | **None** | v1 |
 | ST-06 | iCloud status | ST-01 | Signed in / problem | **None** | v1 |
 | ST-07 | Appearance | ST-01 | Theme, larger text | **None** | v1 |
@@ -206,7 +206,7 @@ Columns: **ID · screen · entry · content and states · design · phase**. "C/
 | SY-02 | Empty and finished states | Four fixed lines (today, first launch, habits, history) | **Drawn** (inconsistent — see brief) | v1 |
 | SY-03 | Undo toast | Quiet, 5 seconds | **Spec** T-06 | v1 |
 | SY-04 | Sheets vs panels | Sheets on compact; panels beside the list on regular | **Drawn** v3·D2 | v1 |
-| SY-05 | Problem states | iCloud unavailable; sync conflict notice | **None** | v1 |
+| SY-05 | Problem states | iCloud unavailable; the quiet notice when a timer clash stopped one session | **None** | v1 |
 | SY-06 | App icon and launch screen | Three icon directions exist in the earlier mockups | **None** (legacy palette) | v1 |
 
 ### Layout variants that need their own frames
@@ -247,5 +247,5 @@ Each has a recommendation so the register can be locked in one pass.
 | 8 | **Avoid habits (`HB-08`).** Design has only a title. | Design draws **two options** from the brief; the owner picks; the screen stays in v1 because it was chosen for v1. |
 | 9 | **Category colours (`ST-04`).** No spare hues in the palette. | Decide a small set of label colours (new ThreadsKit tokens) before drawing `ST-04`; placeholders until then. |
 | 10 | **Onboarding skippability.** | Notifications (`OB-05`) and the Anchor step (`OB-08`) skippable; everything else required. |
-| 11 | **Mood note visibility** (`NP-01`). | Not shown back in v1. |
+| 11 | **Mood** (`NP-01`). | **Removed** — no self-reporting anywhere; wellbeing derives from behaviour only. |
 | 12 | **Search.** None designed. | **None in v1** — "one list, today only". |
