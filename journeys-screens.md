@@ -81,7 +81,7 @@ Each flow lists its trigger, the screens it passes through, its branches and its
 
 ## 4. Screen register
 
-Columns: **ID · screen · entry · content and states · design · phase**. *Design* reads **Drawn v4** where `mockups/screens/` has frames (named by these IDs; index in [mockups/screens/README](..-mockups-screens-README)); a few screens were not redrawn in v4 and keep their earlier status — see [Design v4 reconciliation](design-v4-reconciliation). "C/R" = compact and regular layouts both required.
+Columns: **ID · screen · entry · content and states · design · phase**. *Design* reads **Drawn v4** where `mockups/screens/` has frames (named by these IDs; index in [mockups/screens/README](https://github.com/fahadahmed/jamaal-app/blob/main/mockups/screens/README.md)); a few screens were not redrawn in v4 and keep their earlier status — see [Design v4 reconciliation](design-v4-reconciliation). "C/R" = compact and regular layouts both required.
 
 ### Today (`TD`)
 
